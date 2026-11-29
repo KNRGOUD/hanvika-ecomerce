@@ -630,6 +630,33 @@ window.toggleCart = function() {
   cartModal.classList.toggle("show");
 
 };
+    const searchInput = document.getElementById("productSearch");
+
+searchInput.addEventListener("input", function() {
+
+  const searchText = this.value.toLowerCase();
+
+  const allProducts = document.querySelectorAll(".product");
+
+  allProducts.forEach(function(product) {
+
+    const productName = product.querySelector("h3")
+      .innerText.toLowerCase();
+
+    const category = product.dataset.category.toLowerCase();
+
+    if (
+      productName.includes(searchText) ||
+      category.includes(searchText)
+    ) {
+      product.style.display = "block";
+    } else {
+      product.style.display = "none";
+    }
+
+  });
+
+});
 </script>
     <div id="cart-modal" class="cart-modal">
   <div class="cart-box">
