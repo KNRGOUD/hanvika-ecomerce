@@ -353,14 +353,7 @@ footer a {
             <p class="description">
   Beautiful and stylish earrings for every occasion.
 </p>
-            <button class="order-button"
-  onclick="showProductDetails(
-    'Beautiful Earrings',
-    'Beautiful and stylish earrings for every occasion.',
-    '₹199'
-  )">
-  View Details
-</button>
+            
             <p class="price">₹199</p>
             <button class="order-button"
   onclick="showProductDetails(
@@ -708,6 +701,46 @@ searchInput.addEventListener("input", function() {
 </button>
 
   </div>
+</div>
+<!-- Product Details Popup -->
+<div id="detailsModal" class="cart-modal">
+
+  <div class="cart-content">
+
+    <h2 id="detailsTitle">Product Name</h2>
+
+    <p id="detailsDescription">
+      Product Description
+    </p>
+
+    <h3 id="detailsPrice">₹0</h3>
+
+    <button onclick="closeProductDetails()">
+      Close
+    </button>
+
+  </div>
+
+</div>  
+    <!-- Product Details Popup -->
+<div id="detailsModal" class="cart-modal">
+
+  <div class="cart-content">
+
+    <h2 id="detailsTitle">Product Name</h2>
+
+    <p id="detailsDescription">
+      Product Description
+    </p>
+
+    <h3 id="detailsPrice">₹0</h3>
+
+    <button onclick="closeProductDetails()">
+      Close
+    </button>
+
+  </div>
+
 </div>
 </body>
 </html>
