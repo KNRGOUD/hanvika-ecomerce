@@ -608,26 +608,52 @@ localStorage.setItem(
 
   function filterProducts(category) {
 
+
+let selectedCategory = "All";
+
+// Category Filter
+function filterProducts(category) {
+  selectedCategory = category;
+  applyProductFilters();
+}
+
+// Search + Category రెండూ కలిపి పనిచేయడానికి
+function applyProductFilters() {
+
+  const searchText = document
+    .getElementById("productSearch")
+    .value.toLowerCase();
+
   const allProducts = document.querySelectorAll(".product");
 
   allProducts.forEach(function(product) {
 
-    const productCategory = product
-      .getAttribute("data-category")
-      .trim();
+    const productName = product.querySelector("h3")
+      .innerText.toLowerCase();
 
-    if (
-      category === "All" ||
-      productCategory === category
-    ) {
+    const category = product.dataset.category.toLowerCase();
+
+    const categoryMatch =
+      selectedCategory === "All" ||
+      category === selectedCategory.toLowerCase();
+
+    const searchMatch =
+      productName.includes(searchText) ||
+      category.includes(searchText);
+
+    if (categoryMatch && searchMatch) {
       product.style.display = "";
     } else {
       product.style.display = "none";
     }
 
   });
-
 }
+
+// Search Box
+document.getElementById("productSearch")
+  .addEventListener("input", applyProductFilters);
+
 // Cart Open and Close Function
 window.toggleCart = function() {
 
