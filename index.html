@@ -694,6 +694,23 @@ searchInput.addEventListener("input", function() {
   });
 
 });
+      function showProductDetails(name, description, price) {
+
+  document.getElementById("detailsTitle").innerText = name;
+
+  document.getElementById("detailsDescription").innerText = description;
+
+  document.getElementById("detailsPrice").innerText = price;
+
+  document.getElementById("detailsModal").style.display = "flex";
+
+}
+
+function closeProductDetails() {
+
+  document.getElementById("detailsModal").style.display = "none";
+
+}
 </script>
     <div id="cart-modal" class="cart-modal">
   <div class="cart-box">
